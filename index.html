@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萌猫导航丨喵呜~开启你的学习娱乐之旅</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff9ebb; /* 柔和的粉色 */
+            --secondary-color: #b1a2ff; /* 淡紫色 */
+            --accent-color: #ffd166; /* 亮黄色 */
+            --bg-color: #fff5f8; /* 浅粉色背景 */
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-color: #5a3d5c;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --cat-ear-color: #ffb6c9;
+        }
+
+        .dark-mode {
+            --primary-color: #d9a1ff;
+            --secondary-color: #8a7cff;
+            --accent-color: #ffe066;
+            --bg-color: #2a1b2e;
+            --card-bg: rgba(42, 27, 46, 0.85);
+            --text-color: #e9d5ff;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --cat-ear-color: #c28dff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 158, 187, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(177, 162, 255, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 30% 70%, rgba(255, 209, 102, 0.1) 0%, transparent 25%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* 猫耳朵头部 */
+        .cat-header {
+            position: relative;
+            padding-top: 2rem;
+        }
+
+        .cat-ears {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 80px;
+        }
+
+        .cat-ear {
+            width: 40px;
+            height: 50px;
+            background: var(--cat-ear-color);
+            border-radius: 50% 50% 0 0;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .cat-ear::before {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 30px;
+            background: #ff8aae;
+            border-radius: 50% 50% 0 0;
+            top: 5px;
+            left: 7px;
+        }
+
+        .dark-mode .cat-ear::before {
+            background: #b07dff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 猫胡须装饰 */
+        .cat-whiskers {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .whisker {
+            position: absolute;
+            height: 2px;
+            background: var(--text-color);
+            opacity: 0.1;
+            transform-origin: left;
+        }
+
+        /* 猫爪按钮 */
+        .cat-paw {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .paw-1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .paw-2 {
+            top: 70%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .paw-3 {
+            bottom: 10%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo i {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .mode-toggle {
+            position: relative;
+            width: 70px;
+            height: 35px;
+            background: var(--card-bg);
+            border-radius: 35px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 29px;
+            height: 29px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .dark-mode .toggle-btn {
+            transform: translateX(35px);
+        }
+
+        .mode-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: var(--primary-color);
+            z-index: 1;
+        }
+
+        .sun {
+            left: 10px;
+        }
+
+        .moon {
+            right: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+
+        h1::before, h1::after {
+            content: "🐾";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8rem;
+        }
+
+        h1::before {
+            left: -20px;
+        }
+
+        h1::after {
+            right: -20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 1.8rem;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 8px 32px var(--shadow-color);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px var(--shadow-color);
+            border-color: var(--primary-color);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2);
+            color: var(--secondary-color);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.7rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::after {
+            opacity: 1;
+        }
+
+        .day-content, .night-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .day-content {
+            display: block;
+        }
+
+        .night-content {
+            display: none;
+        }
+
+        .dark-mode .day-content {
+            display: none;
+        }
+
+        .dark-mode .night-content {
+            display: block;
+        }
+
+        .cat-tail {
+            position: absolute;
+            bottom: -50px;
+            right: -30px;
+            width: 120px;
+            height: 150px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: rotate(30deg);
+            z-index: 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px dashed rgba(255, 255, 255, 0.3);
+            font-size: 1rem;
+            opacity: 0.8;
+            position: relative;
+        }
+
+        .cat-paw-print {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .cat-ears {
+                gap: 60px;
+            }
+            
+            .cat-ear {
+                width: 30px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cat-ears {
+                gap: 50px;
+                top: -5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cat-paw paw-1">🐾</div>
+    <div class="cat-paw paw-2">🐾</div>
+    <div class="cat-paw paw-3">🐾</div>
+    
+    <div class="cat-header">
+        <div class="cat-ears">
+            <div class="cat-ear"></div>
+            <div class="cat-ear"></div>
+        </div>
+    </div>
+    
+    <div class="cat-whiskers" id="whiskersContainer"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-cat"></i>
+                萌猫导航
+            </div>
+            <div class="mode-toggle" id="modeToggle">
+                <div class="toggle-btn"><i class="fas fa-paw"></i></div>
+                <i class="fas fa-sun mode-icon sun"></i>
+                <i class="fas fa-moon mode-icon moon"></i>
+            </div>
+        </header>
+
+        <h1 id="modeTitle">学习资源导航</h1>
+
+        <div class="day-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 class="card-title">学信网</h3>
+                    <p class="card-desc">喵~专业在线查学籍平台</p>
+                    <a href="https://www.chsi.com.cn/" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-book"></i></div>
+                    <h3 class="card-title">中国大学MOOC</h3>
+                    <p class="card-desc">喵呜~国内优质课程平台</p>
+                    <a href="https://www.icourse163.org" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3 class="card-title">智学网</h3>
+                    <p class="card-desc">喵喵~专业在线学习平台</p>
+                    <a href="https://www.zhixue.com" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <h3 class="card-title">LeetCode</h3>
+                    <p class="card-desc">喵~一起来解编程难题</p>
+                    <a href="https://leetcode.cn" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-language"></i></div>
+                    <h3 class="card-title">多邻国</h3>
+                    <p class="card-desc">喵~多语言学习平台</p>
+                    <a href="https://www.duolingo.com" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-video"></i></div>
+                    <h3 class="card-title">B站学习区</h3>
+                    <p class="card-desc">喵~海量视频学习资源</p>
+                    <a href="https://www.bilibili.com" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="night-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-gamepad"></i></div>
+                    <h3 class="card-title">4399小游戏</h3>
+                    <p class="card-desc">喵~休闲小游戏平台</p>
+                    <a href="https://www.4399.com" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chess"></i></div>
+                    <h3 class="card-title">Yandex</h3>
+                    <p class="card-desc">喵~国外18+搜索引擎</p>
+                    <a href="https://www.yandex.com" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chess"></i></div>
+                    <h3 class="card-title">Ukdevilz</h3>
+                    <p class="card-desc">喵~国外18+免费平台</p>
+                    <a href="https://www.ukdevilz.com" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chess"></i></div>
+                    <h3 class="card-title">Iwara</h3>
+                    <p class="card-desc">喵~国外18+免费平台</p>
+                    <a href="https://iwara.tv" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chess"></i></div>
+                    <h3 class="card-title">Hanime1</h3>
+                    <p class="card-desc">喵~国外18+免费平台</p>
+                    <a href="https://www.hanime1.com" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-dice"></i></div>
+                    <h3 class="card-title">Steam</h3>
+                    <p class="card-desc">喵~全球游戏平台</p>
+                    <a href="https://store.steampowered.com" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-dice"></i></div>
+                    <h3 class="card-title">17c</h3>
+                    <p class="card-desc">喵~国产免费平台</p>
+                    <a href="https://17c.com" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-dice"></i></div>
+                    <h3 class="card-title">绅士精选</h3>
+                    <p class="card-desc">喵~国产免费平台</p>
+                    <a href="https://ssjx.xyz" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-dice"></i></div>
+                    <h3 class="card-title">禁漫网页版</h3>
+                    <p class="card-desc">喵~国产免费平台</p>
+                    <a href="https://18comic.vip" class="btn" target="_blank"><i class="fas fa-paw"></i> 访问</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="cat-tail"></div>
+        
+        <footer>
+            <div class="cat-paw-print">🐾</div>
+            <p>© 2023 萌猫导航 - 喵呜~</p>
+        </footer>
+    </div>
+
+    <script>
+        const modeToggle = document.getElementById('modeToggle');
+        const modeTitle = document.getElementById('modeTitle');
+        const body = document.body;
+        const whiskersContainer = document.getElementById('whiskersContainer');
+
+        // 创建猫胡须
+        function createWhiskers() {
+            const positions = [
+                { top: '20%', left: '10%', angle: -30 },
+                { top: '20%', left: '10%', angle: 0 },
+                { top: '20%', left: '10%', angle: 30 },
+                { top: '20%', left: '90%', angle: 150 },
+                { top: '20%', left: '90%', angle: 180 },
+                { top: '20%', left: '90%', angle: 210 }
+            ];
+            
+            positions.forEach(pos => {
+                const whisker = document.createElement('div');
+                whisker.className = 'whisker';
+                whisker.style.top = pos.top;
+                whisker.style.left = pos.left;
+                whisker.style.width = Math.random() * 100 + 50 + 'px';
+                whisker.style.transform = `rotate(${pos.angle}deg)`;
+                whisker.style.opacity = Math.random() * 0.1 + 0.05;
+                whiskersContainer.appendChild(whisker);
+            });
+        }
+
+        // 检查本地存储中的模式设置
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            modeTitle.textContent = '游戏娱乐导航';
+        } else {
+            modeTitle.textContent = '学习资源导航';
+        }
+
+        modeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                modeTitle.textContent = '游戏娱乐导航';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                modeTitle.textContent = '学习资源导航';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        // 页面加载时创建胡须
+        window.addEventListener('load', createWhiskers);
+    </script>
+</body>
+</html>
